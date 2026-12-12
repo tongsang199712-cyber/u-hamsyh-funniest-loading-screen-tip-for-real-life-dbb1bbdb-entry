@@ -16,6 +16,8 @@ def main() -> None:
     assert 1 <= len(LINE) <= 160, "gate: entry must be 1-160 characters"
     assert len(LINE.split()) <= 25, "brief: at most 25 words"
     assert "\n" not in LINE, "brief: a single sentence on one line"
+    assert LINE == " ".join(LINE.split()), "tidy: no stray or doubled spaces"
+    assert LINE.endswith("."), "brief: one complete sentence, full stop included"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
